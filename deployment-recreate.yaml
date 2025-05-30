@@ -1,0 +1,30 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springpetclinicrest-recreate
+  labels:
+    app: springpetclinicrest-recreate
+spec:
+  replicas: 4
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: springpetclinicrest-recreate
+  template:
+    metadata:
+      labels:
+        app: springpetclinicrest-recreate
+    spec:
+      containers:
+      - name: spring-petclinic-rest
+        image: springcommunity/spring-petclinic-rest:3.0.2
+        ports:
+        - containerPort: 9966
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
